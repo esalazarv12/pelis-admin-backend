@@ -14,7 +14,7 @@ const getDirectores = async (req, res) => {
 const createDirector = async (req, res) => {
   try {
     const { nombres, estado } = req.body;
-    const nuevoDirector = new Director({ nombres, estado });
+    const nuevoDirector = new Director({ nombre, estado });
     await nuevoDirector.save();
     res.status(201).json(nuevoDirector);
   } catch (error) {
