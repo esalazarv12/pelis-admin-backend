@@ -5,9 +5,9 @@ const getPeliculas = async (req, res) => {
   try {
     const peliculas = await Pelicula.find()
       .populate("genero", "nombre")
-      .populate("director", "nombre")
-      .populate("productora", "nombre")
-      .populate("tipo", "nombre");
+      .populate("director", "nombre estado")
+      .populate("productora", "nombre slogan descripcion estado")
+      .populate("tipo", "nombre descripcion");
     res.json(peliculas);
   } catch (error) {
     res.status(500).json({ error: "Error al obtener las películas" });
